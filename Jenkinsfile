@@ -51,7 +51,7 @@ pipeline {
                             docker stop $CONTAINER_NAME || true
                             docker rm $CONTAINER_NAME || true
                             docker pull $DOCKER_IMAGE:latest
-                            docker run -d --name $CONTAINER_NAME -p 9084:9084 $DOCKER_IMAGE:latest
+                            docker run -d -p 9084:9084 -e GEMINI_API_KEY --name $CONTAINER_NAME $DOCKER_IMAGE:latest
                         '
                     """
                 }
